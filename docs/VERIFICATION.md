@@ -18,7 +18,24 @@ The small seed panel in `examples/three_cancers/markers.tsv` is used to construc
 
 `examples/expected_step1/` contains the simulated BAM outputs with the full `config/hg19_cpgIsland.bed`. Most regions have no coverage in this small BAM. Compare uncompressed mHap records and numerical contents rather than gzip headers.
 
-The tested software versions are in [ENVIRONMENT.md](ENVIRONMENT.md). Full-panel checks covered marker coverage, matrix assembly, binary and multiclass learner fitting, and SVM interface equivalence. The complete 360-model training and held-out scoring run has not been completed for this marker update. Steps 4–5 generate predictions and evaluation tables when the demonstration is run.
+## Full demo benchmark
+
+The [tested revision](https://github.com/Genomiclab/PRIMER_seq/commit/1e9caaea11cfb2691b1abcbee8749d8e5261834a) completed Steps 1–5 using the [one-command demo](../README.md#run-the-example), the default marker panel and `--threads 1`. The timer started immediately before launching the Python driver and stopped when it exited successfully. The time excludes queueing, downloads, installation and independent output checks.
+
+| Stage | Elapsed time |
+| --- | ---: |
+| Environment check and startup | 0 min 20 s |
+| BAM feature extraction | 3 min 50 s |
+| Synthetic data preparation and matrix assembly | 10 min 52 s |
+| Training both ensembles | 1 h 5 min 7 s |
+| Prediction, evaluation and report generation | 4 min 12 s |
+| **Total** | **1 h 24 min 22 s** |
+
+Stage times are rounded independently. See [system requirements](../README.md#system-requirements-and-installation) for the Linux configuration and installation time.
+
+The 4,280 decompressed mHap records matched the reference. The CGI and three motif tables matched their reference values. The model used all 126,198 marker entries in the expected order within each of the 14 lists. Each task produced 175 first-layer and five second-layer models. The detection folds covered 160 training samples and the tissue-of-origin folds covered 120 cancer samples.
+
+The output checks matched sample identifiers for the single BAM and the two 40-sample cohorts, checked score ranges and tissue probabilities, and recomputed detection counts and AUC from the withheld labels. Both report directories contained the five TSV files and a PDF. The synthetic validation and blind cohorts yielded 12 and 18 positive calls, respectively. Numerical results can vary across package versions.
 
 ## Input checks
 
